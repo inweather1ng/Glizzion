@@ -4,7 +4,7 @@ import random
 import time
 import math
 from openai import OpenAI
-client=OpenAI()
+client=OpenAI(base_url="http://localhost:11434/v1",api_key="ollama")
 st.set_page_config(page_title="Glizzion",page_icon="🌭")
 questions = [
     "Name a hot dog topping",
@@ -29,7 +29,7 @@ def score(question,word):
     100 if ultra-rare/genius
     Make sure to output the number only
     """
-    res=client.chat.completions.create(model="gpt-4o-mini",messages=[{"role":"user","content":prompt}])
+    res=client.chat.completions.create(model="llama3.2",messages=[{"role":"user","content":prompt}])
     return int(res.choices[0].message.content.strip())
 
 
